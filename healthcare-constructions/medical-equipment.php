@@ -17,7 +17,7 @@ get_header(); ?>
 
         <div class="equip-card">
 
-            <div class="equip-image"><?php echo axis_equipment_visual('equip-card-or-icu', 'equip-or-icu'); ?></div>
+            <div class="equip-image"><?php echo axis_equipment_visual('equip-card-or-icu', 'or-icu'); ?></div>
 
             <div class="equip-content">
 
@@ -61,13 +61,13 @@ get_header(); ?>
 
             </div>
 
-            <div class="equip-image"><?php echo axis_equipment_visual('equip-card-emergency', 'equip-emergency'); ?></div>
+            <div class="equip-image"><?php echo axis_equipment_visual('equip-card-emergency', 'emergency'); ?></div>
 
         </div>
 
         <div class="equip-card">
 
-            <div class="equip-image"><?php echo axis_equipment_visual('equip-card-pharmacy', 'equip-pharmacy'); ?></div>
+            <div class="equip-image"><?php echo axis_equipment_visual('equip-card-pharmacy', 'pharmacy'); ?></div>
 
             <div class="equip-content">
 
@@ -80,7 +80,7 @@ get_header(); ?>
 
                     <div class="equip-links">
                         <a href="<?php echo esc_url(axis_url('medical-equipment/robotic-pharmacy/')); ?>" class="equip-link"><?php _e('Robotic Pharmacy', 'axis-theme'); ?></a>
-                        <a href="<?php echo esc_url(axis_url('medical-equipment/chemomaker/')); ?>" class="equip-link"><?php _e('Oncology Drug Compounding', 'axis-theme'); ?></a>
+                        <!--<a href="<?php echo esc_url(axis_url('medical-equipment/chemomaker/')); ?>" class="equip-link"><?php _e('Oncology Drug Compounding', 'axis-theme'); ?></a>-->
                     </div>
 
                 </div>

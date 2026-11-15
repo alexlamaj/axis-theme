@@ -57,7 +57,7 @@ get_header(); ?>
                 <textarea name="contact_message" id="contact_message" rows="3"></textarea>
             </div>
 
-            <button type="submit" class="btn-primary" style="width: 160px; margin-top: 40px;"><?php _e('Send Message', 'axis-theme'); ?></button>
+            <button type="submit" class="btn-secondary" style="width: 160px; margin-top: 40px;"><?php _e('Send Message', 'axis-theme'); ?></button>
 
         </form>
 
@@ -68,7 +68,7 @@ get_header(); ?>
 
         <div class="contact-column">
 
-            <div class="contact-img"><?php echo axis_icon('contact-image-2048x1371'); ?></div>
+            <div class="contact-img"><?php echo axis_icon('contact-image'); ?></div>
 
             <div class="contact-page-info">
 

@@ -148,7 +148,8 @@ get_header('or');
 <!-- Intro Section -->
 <section class="intro-section">
 
-    <div class="intro-image" style="background-image: url('https://axismedical.gr/wp-content/uploads/2026/11/Refined-digital-operating-theatre-at-dusk-300x169-1.png');">
+    <div class="intro-image" style="background-image: url('https://axismedical.gr/wp-content/uploads/2026/10/Refined-digital-operating-theatre-at-dusk.png');">
+        <div class="image-overlay"></div>
         <div class="intro-img-heading"><?php _e('From first drawings to first surgery', 'axis-theme'); ?></div>
         <div class="intro-img-text"><?php _e('Three stages, one team, one point of responsibility', 'axis-theme'); ?></div>
     </div>

@@ -10,116 +10,96 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // Mobile Drawer //
-document.addEventListener('DOMContentLoaded', () => {
-
-  const headerDrawer = document.querySelector('.header-drawer');
-  const openDrawer = document.querySelector('.mobile-toggle');
-  const closeDrawer = document.querySelector('.close-toggle');
+document.addEventListener("DOMContentLoaded", () => {
+  const headerDrawer = document.querySelector(".header-drawer");
+  const openDrawer = document.querySelector(".mobile-toggle");
+  const closeDrawer = document.querySelector(".close-toggle");
 
   if (headerDrawer && openDrawer) {
-
-    openDrawer.addEventListener('click', () => {
-      headerDrawer.classList.add('active');
-      document.body.style.overflow = 'hidden';
-      document.documentElement.style.overflow = 'hidden';
+    openDrawer.addEventListener("click", () => {
+      headerDrawer.classList.add("active");
+      document.body.style.overflow = "hidden";
+      document.documentElement.style.overflow = "hidden";
     });
-
   }
 
   if (headerDrawer && closeDrawer) {
-
-    closeDrawer.addEventListener('click', () => {
-      headerDrawer.classList.remove('active');
-      document.body.style.overflow = '';
-      document.documentElement.style.overflow = '';
+    closeDrawer.addEventListener("click", () => {
+      headerDrawer.classList.remove("active");
+      document.body.style.overflow = "";
+      document.documentElement.style.overflow = "";
     });
-
   }
-
 });
 
 // Sticky Header //
-document.addEventListener('DOMContentLoaded', () => {
-
-  const headerContainer = document.querySelector('.axis-header');
+document.addEventListener("DOMContentLoaded", () => {
+  const headerContainer = document.querySelector(".axis-header");
   const scrollThreshold = 900;
 
   if (!headerContainer) return;
 
-  window.addEventListener('scroll', function () {
-
+  window.addEventListener("scroll", function () {
     if (window.scrollY > scrollThreshold) {
-      headerContainer.classList.add('is-sticky');
+      headerContainer.classList.add("is-sticky");
     } else {
-      headerContainer.classList.remove('is-sticky');
+      headerContainer.classList.remove("is-sticky");
     }
-
   });
-
 });
 
 // Careers Input Dropdown //
-document.addEventListener('DOMContentLoaded', () => {
-
-  const inputContainer = document.querySelector('.form-container');
+document.addEventListener("DOMContentLoaded", () => {
+  const inputContainer = document.querySelector(".form-container");
   if (!inputContainer) return;
 
-  const inputDropdown = inputContainer.querySelector('.form-dropdown');
-  const input = inputContainer.querySelector('input');
-  const items = inputDropdown.querySelectorAll('li');
+  const inputDropdown = inputContainer.querySelector(".form-dropdown");
+  const input = inputContainer.querySelector("input");
+  const items = inputDropdown.querySelectorAll("li");
 
-  input.addEventListener('click', () => {
-    inputDropdown.classList.add('is-open');
+  input.addEventListener("click", () => {
+    inputDropdown.classList.add("is-open");
   });
 
-  document.addEventListener('click', (e) => {
-
+  document.addEventListener("click", (e) => {
     if (!inputContainer.contains(e.target)) {
-      inputDropdown.classList.remove('is-open');
+      inputDropdown.classList.remove("is-open");
     }
-
   });
 
-  items.forEach(item => {
-
-    item.addEventListener('click', () => {
+  items.forEach((item) => {
+    item.addEventListener("click", () => {
       input.value = item.textContent.trim();
-      inputDropdown.classList.remove('is-open');
+      inputDropdown.classList.remove("is-open");
     });
-
   });
-
 });
 
 // Ease out Animations //
-document.addEventListener('DOMContentLoaded', () => {
-
+document.addEventListener("DOMContentLoaded", () => {
   const observerOptions = {
     root: null,
-    rootMargin: '0px 0px -50px 0px',
-    threshold: 0.05
+    rootMargin: "0px 0px -50px 0px",
+    threshold: 0.05,
   };
 
   const scrollObserver = new IntersectionObserver((entries, observer) => {
-
-    entries.forEach(entry => {
-
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
-
         const target = entry.target;
-        target.classList.add('is-visible');
+        target.classList.add("is-visible");
 
         observer.unobserve(target);
-
       }
-
     });
-
   }, observerOptions);
 
-  document.querySelectorAll('section').forEach(el => scrollObserver.observe(el));
-  document.querySelectorAll('article').forEach(el => scrollObserver.observe(el));
-
+  document
+    .querySelectorAll("section")
+    .forEach((el) => scrollObserver.observe(el));
+  document
+    .querySelectorAll("article")
+    .forEach((el) => scrollObserver.observe(el));
 });
 
 // Assay List Display //
@@ -360,376 +340,367 @@ document.addEventListener("DOMContentLoaded", () => {
   const careerForm = document.getElementById("careerForm");
   const careerSuccess = document.getElementById("careerSuccessMsg");
 
-  if (careerForm) careerForm.addEventListener("submit", function (e) {
-    e.preventDefault();
+  if (careerForm)
+    careerForm.addEventListener("submit", function (e) {
+      e.preventDefault();
 
-    const formData = new FormData(careerForm);
-    formData.append("action", "submit_career_form");
+      const formData = new FormData(careerForm);
+      formData.append("action", "submit_career_form");
 
-    const ajaxUrl =
-      typeof demo_ajax_obj !== "undefined"
-        ? demo_ajax_obj.ajax_url
-        : "/wp-admin/admin-ajax.php";
+      const ajaxUrl =
+        typeof demo_ajax_obj !== "undefined"
+          ? demo_ajax_obj.ajax_url
+          : "/wp-admin/admin-ajax.php";
 
-    fetch(ajaxUrl, {
-      method: "POST",
-      body: formData,
-    })
-      .then((res) => res.json())
-      .then((response) => {
-        if (response.success) {
-          if (careerSuccess) {
-            careerSuccess.style.display = "flex";
-          }
-
-          careerForm.reset();
-          careerForm.style.display = "none";
-        } else {
-          alert(
-            response.data || "Error submitting application! Please try again!",
-          );
-        }
+      fetch(ajaxUrl, {
+        method: "POST",
+        body: formData,
       })
-      .catch(() => {
-        alert("Network error!");
-      });
-  });
+        .then((res) => res.json())
+        .then((response) => {
+          if (response.success) {
+            if (careerSuccess) {
+              careerSuccess.style.display = "flex";
+            }
+
+            careerForm.reset();
+            careerForm.style.display = "none";
+          } else {
+            alert(
+              response.data ||
+                "Error submitting application! Please try again!",
+            );
+          }
+        })
+        .catch(() => {
+          alert("Network error!");
+        });
+    });
 
   // Contact Form
   const contactForm = document.getElementById("contactForm");
   const contactSuccess = document.getElementById("contactSuccessMsg");
 
-  if (contactForm) contactForm.addEventListener("submit", function (e) {
-    e.preventDefault();
+  if (contactForm)
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
 
-    const formData = new FormData(contactForm);
-    formData.append("action", "submit_contact_form");
+      const formData = new FormData(contactForm);
+      formData.append("action", "submit_contact_form");
 
-    const ajaxUrl =
-      typeof demo_ajax_obj !== "undefined"
-        ? demo_ajax_obj.ajax_url
-        : "/wp-admin/admin-ajax.php";
+      const ajaxUrl =
+        typeof demo_ajax_obj !== "undefined"
+          ? demo_ajax_obj.ajax_url
+          : "/wp-admin/admin-ajax.php";
 
-    fetch(ajaxUrl, {
-      method: "POST",
-      body: formData,
-    })
-      .then((res) => res.json())
-      .then((response) => {
-        if (response.success) {
-          if (contactSuccess) {
-            contactSuccess.style.display = "flex";
-          }
-
-          contactForm.reset();
-          contactForm.style.display = "none";
-        } else {
-          alert(
-            response.data ||
-              "Error submitting contact message! Please try again!",
-          );
-        }
+      fetch(ajaxUrl, {
+        method: "POST",
+        body: formData,
       })
-      .catch(() => {
-        alert("Network error!");
-      });
-  });
+        .then((res) => res.json())
+        .then((response) => {
+          if (response.success) {
+            if (contactSuccess) {
+              contactSuccess.style.display = "flex";
+            }
+
+            contactForm.reset();
+            contactForm.style.display = "none";
+          } else {
+            alert(
+              response.data ||
+                "Error submitting contact message! Please try again!",
+            );
+          }
+        })
+        .catch(() => {
+          alert("Network error!");
+        });
+    });
 });
 
-
 // Service Cards Pop-Ups //
-document.addEventListener('DOMContentLoaded', () => {
-  
-	const popups = [...document.querySelectorAll('.service-popup')];
+document.addEventListener("DOMContentLoaded", () => {
+  const popups = [...document.querySelectorAll(".service-popup")];
 
-	if (!popups.length) return;
+  if (!popups.length) return;
 
-	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-	const shapes = 'path, line, rect, circle, ellipse, polyline, polygon';
-	const minScale = 0.7;
-	const minImageHeight = 140;
-	let current = null;
-	let trigger = null;
-	let resizeFrame = null;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const shapes = "path, line, rect, circle, ellipse, polyline, polygon";
+  const minScale = 0.7;
+  const minImageHeight = 140;
+  let current = null;
+  let trigger = null;
+  let resizeFrame = null;
 
-	const find = value => popups.find(popup => popup.dataset.serviceId === value || popup.dataset.serviceKey === value);
+  const find = (value) =>
+    popups.find(
+      (popup) =>
+        popup.dataset.serviceId === value || popup.dataset.serviceKey === value,
+    );
 
-	const lockScroll = locked => {
+  const lockScroll = (locked) => {
+    if (locked) {
+      document.body.style.setProperty(
+        "--service-popup-scrollbar",
+        `${window.innerWidth - document.documentElement.clientWidth}px`,
+      );
+    }
+    document.body.classList.toggle("service-popup-open", locked);
+  };
 
-		if (locked) {
-			document.body.style.setProperty('--service-popup-scrollbar', `${window.innerWidth - document.documentElement.clientWidth}px`);
-		}
-		document.body.classList.toggle('service-popup-open', locked);
+  const prepareDrawing = (popup) => {
+    if (reducedMotion.matches || popup.dataset.drawReady) return;
 
-	};
+    popup.querySelectorAll(".service-popup-image svg").forEach((svg) => {
+      svg.querySelectorAll(shapes).forEach((shape) => {
+        const style = getComputedStyle(shape);
 
-	const prepareDrawing = popup => {
+        if (
+          typeof shape.getTotalLength !== "function" ||
+          style.stroke === "none" ||
+          style.strokeDasharray !== "none"
+        )
+          return;
 
-		if (reducedMotion.matches || popup.dataset.drawReady) return;
+        shape.style.setProperty(
+          "--service-path",
+          Math.ceil(shape.getTotalLength()) + 1,
+        );
+        shape.classList.add("service-path");
+      });
+    });
 
-		popup.querySelectorAll('.service-popup-image svg').forEach(svg => {
-			svg.querySelectorAll(shapes).forEach(shape => {
-				const style = getComputedStyle(shape);
+    popup.dataset.drawReady = "true";
+  };
 
-				if (typeof shape.getTotalLength !== 'function' || style.stroke === 'none' || style.strokeDasharray !== 'none') return;
+  const fits = (popup) => {
+    const card = popup.querySelector(".service-popup-card");
+    const image = popup.querySelector(".service-popup-image");
+    const content = popup.querySelector(".service-popup-content");
+    const stacked = content.offsetLeft === image.offsetLeft;
 
-				shape.style.setProperty('--service-path', Math.ceil(shape.getTotalLength()) + 1);
-				shape.classList.add('service-path');
-			});
-		});
+    return (
+      content.scrollHeight <= content.clientHeight + 1 &&
+      content.offsetTop + content.offsetHeight <= card.clientHeight + 1 &&
+      (!stacked || image.offsetHeight >= minImageHeight)
+    );
+  };
 
-		popup.dataset.drawReady = 'true';
+  const fitContent = (popup) => {
+    const scalable = [
+      ...popup.querySelectorAll(
+        ".service-popup-title, .service-popup-text, .service-popup-list",
+      ),
+    ];
 
-	};
+    scalable.forEach((element) => {
+      element.style.fontSize = "";
+    });
 
-	const fits = popup => {
+    const sizes = scalable.map((element) =>
+      parseFloat(getComputedStyle(element).fontSize),
+    );
+    let scale = 1;
 
-		const card = popup.querySelector('.service-popup-card');
-		const image = popup.querySelector('.service-popup-image');
-		const content = popup.querySelector('.service-popup-content');
-		const stacked = content.offsetLeft === image.offsetLeft;
+    while (!fits(popup) && scale > minScale) {
+      scale = Math.max(minScale, scale - 0.05);
+      scalable.forEach((element, index) => {
+        element.style.fontSize = `${(sizes[index] * scale).toFixed(2)}px`;
+      });
+    }
+  };
 
-		return content.scrollHeight <= content.clientHeight + 1
-			&& content.offsetTop + content.offsetHeight <= card.clientHeight + 1
-			&& (!stacked || image.offsetHeight >= minImageHeight);
+  const open = (value, origin = null) => {
+    const popup = find(value);
 
-	};
+    if (!popup || popup === current) return;
+    if (current) close();
 
-	const fitContent = popup => {
+    current = popup;
+    trigger = origin;
+    lockScroll(true);
+    fitContent(popup);
+    prepareDrawing(popup);
+    popup.inert = false;
+    popup.classList.add("is-open");
+    history.replaceState(null, "", `#${popup.dataset.serviceKey}`);
+    popup.querySelector(".service-popup-close").focus({ preventScroll: true });
+  };
 
-		const scalable = [...popup.querySelectorAll('.service-popup-title, .service-popup-text, .service-popup-list')];
+  const close = () => {
+    if (!current) return;
 
-		scalable.forEach(element => {
-			element.style.fontSize = '';
-		});
+    if (trigger && typeof trigger.focus === "function")
+      trigger.focus({ preventScroll: true });
 
-		const sizes = scalable.map(element => parseFloat(getComputedStyle(element).fontSize));
-		let scale = 1;
+    current.classList.remove("is-open");
+    current.inert = true;
+    current = null;
+    trigger = null;
+    lockScroll(false);
+    history.replaceState(null, "", location.pathname + location.search);
+  };
 
-		while (!fits(popup) && scale > minScale) {
-			scale = Math.max(minScale, scale - 0.05);
-			scalable.forEach((element, index) => {
-				element.style.fontSize = `${(sizes[index] * scale).toFixed(2)}px`;
-			});
-		}
+  const trapFocus = (event) => {
+    const items = [
+      ...current.querySelectorAll("a[href], button:not([disabled])"),
+    ].filter((item) => item.getClientRects().length);
 
-	};
+    if (!items.length) return;
 
-	const open = (value, origin = null) => {
+    const first = items[0];
+    const last = items[items.length - 1];
 
-		const popup = find(value);
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
-		if (!popup || popup === current) return;
-		if (current) close();
+  const openFromHash = () => {
+    const key = decodeURIComponent(location.hash.slice(1));
+    if (key && find(key)) open(key);
+  };
 
-		current = popup;
-		trigger = origin;
-		lockScroll(true);
-		fitContent(popup);
-		prepareDrawing(popup);
-		popup.inert = false;
-		popup.classList.add('is-open');
-		history.replaceState(null, '', `#${popup.dataset.serviceKey}`);
-		popup.querySelector('.service-popup-close').focus({ preventScroll: true });
+  document.addEventListener("click", (event) => {
+    const origin = event.target.closest("[data-service-popup]");
 
-	};
+    if (origin) {
+      event.preventDefault();
+      open(origin.dataset.servicePopup, origin);
+      return;
+    }
 
-	const close = () => {
+    if (event.target.closest("[data-service-close]")) close();
+  });
 
-		if (!current) return;
+  document.addEventListener("keydown", (event) => {
+    if (!current) return;
 
-		if (trigger && typeof trigger.focus === 'function') trigger.focus({ preventScroll: true });
+    if (event.key === "Escape") close();
+    if (event.key === "Tab") trapFocus(event);
+  });
 
-		current.classList.remove('is-open');
-		current.inert = true;
-		current = null;
-		trigger = null;
-		lockScroll(false);
-		history.replaceState(null, '', location.pathname + location.search);
+  window.addEventListener("resize", () => {
+    if (!current) return;
 
-	};
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => fitContent(current));
+  });
 
-	const trapFocus = event => {
+  window.addEventListener("hashchange", openFromHash);
 
-		const items = [...current.querySelectorAll('a[href], button:not([disabled])')].filter(item => item.getClientRects().length);
-
-		if (!items.length) return;
-
-		const first = items[0];
-		const last = items[items.length - 1];
-
-		if (event.shiftKey && document.activeElement === first) {
-			event.preventDefault();
-			last.focus();
-		} else if (!event.shiftKey && document.activeElement === last) {
-			event.preventDefault();
-			first.focus();
-		}
-
-	};
-
-	const openFromHash = () => {
-
-		const key = decodeURIComponent(location.hash.slice(1));
-		if (key && find(key)) open(key);
-
-	};
-
-	document.addEventListener('click', event => {
-
-		const origin = event.target.closest('[data-service-popup]');
-
-		if (origin) {
-			event.preventDefault();
-			open(origin.dataset.servicePopup, origin);
-			return;
-		}
-
-		if (event.target.closest('[data-service-close]')) close();
-
-	});
-
-	document.addEventListener('keydown', event => {
-
-		if (!current) return;
-
-		if (event.key === 'Escape') close();
-		if (event.key === 'Tab') trapFocus(event);
-
-	});
-
-	window.addEventListener('resize', () => {
-
-		if (!current) return;
-
-		cancelAnimationFrame(resizeFrame);
-		resizeFrame = requestAnimationFrame(() => fitContent(current));
-
-	});
-
-	window.addEventListener('hashchange', openFromHash);
-
-	(document.fonts ? document.fonts.ready : Promise.resolve()).then(openFromHash);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(
+    openFromHash,
+  );
 });
 
 // Contact Tabs //
-document.addEventListener('DOMContentLoaded', () => {
-
-  const tabButtons = document.querySelectorAll('.tabs .tab');
-  const tabs = document.querySelectorAll('.tab-card');
+document.addEventListener("DOMContentLoaded", () => {
+  const tabButtons = document.querySelectorAll(".tabs .tab");
+  const tabs = document.querySelectorAll(".tab-card");
 
   tabButtons.forEach(function (button, index) {
+    button.addEventListener("click", () => {
+      tabButtons.forEach((btn) => btn.classList.remove("active"));
+      tabs.forEach((tab) => tab.classList.remove("active"));
 
-    button.addEventListener('click', () => {
-
-      tabButtons.forEach(btn => btn.classList.remove('active'));
-      tabs.forEach(tab => tab.classList.remove('active'));
-
-      button.classList.add('active');
+      button.classList.add("active");
 
       if (tabs[index]) {
-        tabs[index].classList.add('active');
+        tabs[index].classList.add("active");
       }
-
     });
-
   });
-
 });
 
 // Hero Script //
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
+  const hero = document.querySelector(".hc-hero");
 
-	const hero = document.querySelector('.hc-hero');
+  if (!hero || !hero.classList.contains("is-animated")) return;
 
-	if (!hero || !hero.classList.contains('is-animated')) return;
+  const shapes = hero.querySelectorAll(
+    ".hc-hero-walls path, .hc-hero-walls rect, .hc-hero-room-drawing path, .hc-hero-room-drawing line, .hc-hero-room-drawing rect, .hc-hero-room-drawing circle, .hc-hero-room-drawing polyline",
+  );
 
-	const shapes = hero.querySelectorAll('.hc-hero-walls path, .hc-hero-walls rect, .hc-hero-room-drawing path, .hc-hero-room-drawing line, .hc-hero-room-drawing rect, .hc-hero-room-drawing circle, .hc-hero-room-drawing polyline');
+  shapes.forEach((shape) => {
+    if (
+      typeof shape.getTotalLength !== "function" ||
+      getComputedStyle(shape).strokeDasharray !== "none"
+    )
+      return;
 
-	shapes.forEach(shape => {
+    shape.style.setProperty(
+      "--hc-length",
+      Math.ceil(shape.getTotalLength()) + 1,
+    );
+    shape.classList.add("hc-hero-path");
+  });
 
-		if (typeof shape.getTotalLength !== 'function' || getComputedStyle(shape).strokeDasharray !== 'none') return;
-
-		shape.style.setProperty('--hc-length', Math.ceil(shape.getTotalLength()) + 1);
-		shape.classList.add('hc-hero-path');
-    
-	});
-
-	requestAnimationFrame(() => {
-		requestAnimationFrame(() => hero.classList.add('is-loaded'));
-	});
-  
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => hero.classList.add("is-loaded"));
+  });
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-
-  const dropdowns = document.querySelectorAll('.sub-dropdown');
+// Dropdown Functionality for Project Sub-Categories //
+document.addEventListener("DOMContentLoaded", () => {
+  const dropdowns = document.querySelectorAll(".sub-dropdown");
 
   if (!dropdowns.length) return;
 
   const closeDropdowns = (except) => {
-
-    dropdowns.forEach(dropdown => {
-
+    dropdowns.forEach((dropdown) => {
       if (dropdown === except) return;
 
-      dropdown.classList.remove('is-open');
+      dropdown.classList.remove("is-open");
 
-      const button = dropdown.querySelector('.btn-dropdown');
-      if (button) button.setAttribute('aria-expanded', 'false');
-
+      const button = dropdown.querySelector(".btn-dropdown");
+      if (button) button.setAttribute("aria-expanded", "false");
     });
-
   };
 
-  dropdowns.forEach(dropdown => {
-
-    const button = dropdown.querySelector('.btn-dropdown');
+  dropdowns.forEach((dropdown) => {
+    const button = dropdown.querySelector(".btn-dropdown");
 
     if (!button) return;
 
-    button.addEventListener('click', (event) => {
-
+    button.addEventListener("click", (event) => {
       event.stopPropagation();
 
-      const isOpen = !dropdown.classList.contains('is-open');
+      const isOpen = !dropdown.classList.contains("is-open");
 
       closeDropdowns(dropdown);
-      dropdown.classList.toggle('is-open', isOpen);
-      button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-
+      dropdown.classList.toggle("is-open", isOpen);
+      button.setAttribute("aria-expanded", isOpen ? "true" : "false");
     });
 
-    dropdown.addEventListener('focusout', (event) => {
-
+    dropdown.addEventListener("focusout", (event) => {
       if (event.relatedTarget && !dropdown.contains(event.relatedTarget)) {
-        dropdown.classList.remove('is-open');
-        button.setAttribute('aria-expanded', 'false');
+        dropdown.classList.remove("is-open");
+        button.setAttribute("aria-expanded", "false");
       }
-
     });
-
   });
 
-  document.addEventListener('click', (event) => {
-
-    if (!event.target.closest('.sub-dropdown')) closeDropdowns();
-
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".sub-dropdown")) closeDropdowns();
   });
 
-  document.addEventListener('keydown', (event) => {
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
 
-    if (event.key !== 'Escape') return;
-
-    const openDropdown = document.querySelector('.sub-dropdown.is-open');
+    const openDropdown = document.querySelector(".sub-dropdown.is-open");
 
     if (!openDropdown) return;
 
     closeDropdowns();
 
-    const button = openDropdown.querySelector('.btn-dropdown');
+    const button = openDropdown.querySelector(".btn-dropdown");
     if (button) button.focus();
-
   });
-
 });

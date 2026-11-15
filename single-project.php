@@ -4,7 +4,7 @@
 
     $client = get_post_meta(get_the_ID(), '_axis_project_client', true);
     $location = get_post_meta(get_the_ID(), '_axis_project_location', true);
-    $categories = get_the_term_list(get_the_ID(), 'project_category', '', ', ');
+    $categories = axis_get_post_terms_html('project_category', 'meta-term');
     $bg_image = get_the_post_thumbnail_url(get_the_ID(), '2048x2048');
     $gallery_ids = get_post_meta(get_the_ID(), '_axis_project_gallery', true);
     $gallery_arr = !empty($gallery_ids) ? explode(',', $gallery_ids) : array();
@@ -35,10 +35,10 @@
                 </div>
             <?php endif; ?>
 
-            <?php if ($categories && !is_wp_error($categories)) : ?>
+            <?php if ($categories) : ?>
                 <div class="meta-element">
                     <span class="meta-label"><?php _e('Project Category', 'axis-theme'); ?></span>
-                    <span class="meta-value"><?php echo $categories; ?></span>
+                    <div class="meta-terms"><?php echo $categories; ?></div>
                 </div>
             <?php endif; ?>
 
@@ -80,4 +80,3 @@
 <?php endwhile; endif; ?>
 
 <?php get_footer(); ?>
-

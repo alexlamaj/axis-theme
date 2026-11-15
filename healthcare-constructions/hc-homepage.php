@@ -197,7 +197,7 @@ $axis_hero_rooms = [
 
 <section class="first-section">
 
-    <div class="first-section-img"><?php echo axis_icon('Refined digital operating theatre at dusk'); ?></div>
+    <div class="first-section-img"><?php echo axis_icon('G-xGpCQE'); ?></div>
 
     <div class="first-section-content">
         <div class="first-title"><?php _e('A planning, construction and trading company that only thinks in hospitals.', 'axis-theme'); ?></div>
@@ -357,21 +357,6 @@ $axis_hero_rooms = [
                 <?php endforeach; ?>
             </div>
         <?php endif; ?>
-
-    </section>
-
-    <section class="clients">
-        
-        <?php
-            $logos = ['agiosloukas-white', 'aeh-logo-white', 'Gen_logo2-white', 'celixir-logo-white', 'agios-dimitrios-logo-768x98-1-white', 'onassio-white', 'newepimed_logo-white', 'bioiatriki-white', 'euroclinic-athens-white',
-            'embryolab-768x504-1-white', 'elpida_logo_ankas-1-white', 'gpap-logo-new-white', 'logo_thessalias_10_gr-white', 'Theagenio_logo-white', 'laser-opthalmos-white', 'Arogi-logo-768x480-1-white'];
-        ?>
-
-        <div class="clients-grid">
-            <?php foreach ($logos as $logo) : ?>
-                <div class="client-logo"><?php echo axis_icon(esc_html($logo)); ?></div>
-            <?php endforeach; ?>
-        </div>
 
     </section>
 

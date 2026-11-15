@@ -5,27 +5,27 @@
 */
 
 $values = [[
-    'icon' => '',
+    'icon' => 'value-quality',
     'title' => __('Quality', 'axis-theme'),
     'text' => __('We make sure to have certifications from accredited bodies, both for the products we use and for the procedures we follow during the implementation of the projects assigned to us.', 'axis-theme')
 ],[
-    'icon' => '',
+    'icon' => 'value-safety',
     'title' => __('Safety', 'axis-theme'),
     'text' => __('Safety is a priority for us; we take all the necessary protection measures for our employees, facilities, machines, and the environment in each of our projects, making sure that there is always the appropriate safety notifications.', 'axis-theme')
 ],[
-    'icon' => '',
+    'icon' => 'value-creativity',
     'title' => __('Creativity', 'axis-theme'),
     'text' => __('Our team uses all the experience it has gained in the field of healthcare to create and propose new solutions of modern healthcare systems', 'axis-theme')
 ],[
-    'icon' => '',
+    'icon' => 'value-innovation',
     'title' => __('Innovation', 'axis-theme'),
     'text' => __('Meeting the modern needs of healthcare, we offer innovative equipment with integrated installation and customization', 'axis-theme')
 ],[
-    'icon' => '',
+    'icon' => 'value-professionalism',
     'title' => __('Professionalism', 'axis-theme'),
     'text' => __('When creating a project we take into consideration the needs of end user, the layout of the space, the requirements of the medical equipment and the design of the interior', 'axis-theme')
 ],[
-    'icon' => '',
+    'icon' => 'value-technology',
     'title' => __('Technology', 'axis-theme'),
     'text' => __('We offer hi-end Control Panel solutions for surgeries, Modular Wall System for avoiding joints, operating sinks, Laminar Flow systems, automatic operating doors with elbow buttons.', 'axis-theme')
 ]];
@@ -127,11 +127,11 @@ get_header(); ?>
                     <div class="row-title"><?php _e('Planning, construction and trading, with one focus.', 'axis-theme'); ?></div>
                     <div class="row-text"><?php _e('Our expertise is the healthcare sector, especially operating theatres, intensive care units, cleanrooms and aseptic areas. Experienced, specially educated hospital-design staff keep quality high at each stage, from design to construction.', 'axis-theme'); ?></div>
                 </div>
-                <div class="row-img-1"><?php echo axis_icon('IATREIO_54_alogo-2048x1366'); ?></div>
+                <div class="row-img-1"><?php echo axis_icon('IATREIO_54_alogo'); ?></div>
             </div>
 
             <div class="about-row">
-                <div class="row-img-2"><?php echo axis_icon('ΚΑΤΑΣΚΕΥΗ-ΚΑΙ-ΑΝΑΚΑΙΝΙΣΗ-scaled-1-2048x1366'); ?></div>
+                <div class="row-img-2"><?php echo axis_icon('ΚΑΤΑΣΚΕΥΗ-ΚΑΙ-ΑΝΑΚΑΙΝΙΣΗ-scaled'); ?></div>
                 <div class="row-content">
                     <div class="row-title"><?php _e('Our Mission', 'axis-theme'); ?></div>
                     <div class="row-text"><?php _e('Is to give clients superior service, put safety first, create opportunities for our people and deliver exceptional work on time. Axis Medical, General Commercial Register No. 128456304000.', 'axis-theme'); ?></div>

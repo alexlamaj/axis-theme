@@ -317,7 +317,7 @@ function axis_render_project_meta_box($post)
  
 };
  
- 
+// Project Gallery Meta Box //
 function axis_render_project_gallery_meta_box($post)
 {
  
@@ -382,7 +382,7 @@ function axis_save_project_meta($post_id)
  
 add_action('save_post', 'axis_save_project_meta');
  
- 
+// Enqueue Scripts for Media Library Viewing //
 function axis_enqueue_project_admin_scripts($hook)
 {
  
@@ -466,7 +466,7 @@ function axis_enqueue_project_admin_scripts($hook)
  
 add_action('admin_enqueue_scripts', 'axis_enqueue_project_admin_scripts');
  
- 
+// Render Project Gallery //
 function axis_get_project_gallery($post_id = null)
 {
  
@@ -780,27 +780,102 @@ function axis_svg_viewbox($svg)
     return substr_replace($svg, $new_tag, strpos($svg, $tag[0]), strlen($tag[0]));
 }
 
-function axis_theme_svg($name)
+// Medical Equipment Icons //
+function axis_equipment_art($key)
 {
-    $file = get_theme_file_path('assets/svg/' . sanitize_file_name($name) . '.svg');
+    $art = array(
+        'or-icu'    => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 30 500 250" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(60 20)"><path d="M40 30H260M130 30V58M210 30V70"/><ellipse cx="130" cy="78" rx="52" ry="14"/><ellipse cx="130" cy="78" rx="30" ry="7"/><ellipse cx="210" cy="88" rx="38" ry="11"/><circle cx="130" cy="78" r="4" class="accent" fill="#ffba08" stroke="none"/><path d="M104 92L80 168M156 92L180 168M210 99L196 168M210 99L226 168" stroke-opacity="0.55" stroke-dasharray="5 4"/></g><g transform="translate(60 90)"><rect x="60" y="92" width="180" height="16" rx="8"/><rect x="74" y="84" width="60" height="8" rx="3"/><path d="M150 108V160M110 160H190M122 160v10M178 160v10"/><circle cx="238" cy="100" r="4" class="accent" fill="#ffba08" stroke="none"/><path d="M60 100H40M240 100h20" stroke-opacity="0.55" stroke-dasharray="5 4"/></g><g transform="translate(280 20)"><path d="M40 30H260M150 30V70"/><rect x="96" y="70" width="108" height="64" rx="6"/><circle cx="124" cy="96" r="10"/><circle cx="124" cy="96" r="4"/><circle cx="156" cy="96" r="10"/><circle cx="156" cy="96" r="4" class="accent" fill="#ffba08" stroke="none"/><rect x="178" y="86" width="16" height="20" rx="3"/><path d="M110 120h80M150 134v36" stroke-opacity="0.55" stroke-dasharray="5 4"/></g></g></svg>',
+        'emergency' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 25 500 250" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(125 4.4) scale(1.3)"><rect x="64" y="52" width="172" height="108" rx="8"/><rect x="80" y="66" width="140" height="50" rx="4"/><path d="M90 100l16-14 14 8 18-18 16 12 22-10 24 6" stroke-opacity="0.55" stroke-dasharray="5 4"/><g><circle cx="96" cy="140" r="6"/><circle cx="120" cy="140" r="6"/><circle cx="144" cy="140" r="6"/><circle cx="168" cy="140" r="6"/><circle cx="192" cy="140" r="6"/><circle cx="216" cy="140" r="6" class="accent" fill="#ffba08" stroke="none"/></g><path d="M110 160v12M190 160v12"/></g></g></svg>',
+        'pharmacy'  => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="70 19 500 250" fill="none" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(28 40)"><rect x="50" y="40" width="200" height="120" rx="6"/><path d="M50 100H250M120 40V160M190 40V160"/><path d="M150 40V70L128 96"/><circle cx="128" cy="96" r="6" class="accent" fill="#ffba08" stroke="none"/><rect x="62" y="112" width="44" height="36" rx="2"/><rect x="134" y="112" width="44" height="36" rx="2"/><rect x="202" y="112" width="36" height="36" rx="2"/></g><g transform="translate(318 34)"><rect x="56" y="44" width="188" height="116" rx="6"/><rect x="72" y="60" width="156" height="64" rx="4"/><path d="M150 60V74M150 74L124 98L162 114"/><circle cx="150" cy="74" r="6"/><rect x="186" y="96" width="20" height="28" rx="3"/><rect x="90" y="104" width="18" height="20" rx="3"/><rect x="56" y="160" width="188" height="16"/><circle cx="228" cy="52" r="4" class="accent" fill="#ffba08" stroke="none"/></g></g></svg>',
+    );
 
-    if (!is_readable($file)) {
+    return isset($art[$key]) ? '<span class="axis-svg-icon">' . $art[$key] . '</span>' : '';
+}
+
+function axis_equipment_visual($media_slug, $art_key)
+{
+    if (axis_media_id($media_slug)) {
+        return axis_icon($media_slug);
+    }
+
+    return axis_equipment_art($art_key);
+}
+
+function axis_svg_clean($svg)
+{
+    $svg = preg_replace('/<\?xml.*?\?>|<!DOCTYPE[^>]*>|<!--.*?-->/is', '', $svg);
+    $svg = preg_replace('/<(script|metadata)\b[^>]*>.*?<\/\1>/is', '', $svg);
+    $svg = preg_replace('/\son\w+\s*=\s*("[^"]*"|\'[^\']*\')/i', '', $svg);
+
+    return trim($svg);
+}
+
+function axis_svg_scope($svg, $prefix)
+{
+    if (preg_match_all('/\sid\s*=\s*["\']([^"\']+)["\']/i', $svg, $ids)) {
+        foreach (array_unique($ids[1]) as $id) {
+            $quoted = preg_quote($id, '/');
+            $svg = preg_replace('/(\sid\s*=\s*["\'])' . $quoted . '(["\'])/', '${1}' . $prefix . $id . '${2}', $svg);
+            $svg = preg_replace('/(url\(\s*["\']?#)' . $quoted . '(["\']?\s*\))/', '${1}' . $prefix . $id . '${2}', $svg);
+            $svg = preg_replace('/((?:xlink:)?href\s*=\s*["\']#)' . $quoted . '(["\'])/', '${1}' . $prefix . $id . '${2}', $svg);
+            $svg = preg_replace_callback('/<style\b[^>]*>.*?<\/style>/is', function ($style) use ($quoted, $prefix, $id) {
+                return preg_replace('/#' . $quoted . '(?![\w-])/', '#' . $prefix . $id, $style[0]);
+            }, $svg);
+        }
+    }
+
+    if (preg_match_all('/\sclass\s*=\s*["\']([^"\']+)["\']/i', $svg, $classes)) {
+        $names = array_unique(preg_split('/\s+/', trim(implode(' ', $classes[1]))));
+
+        $svg = preg_replace_callback('/(\sclass\s*=\s*["\'])([^"\']+)(["\'])/i', function ($match) use ($prefix) {
+            $tokens = preg_split('/\s+/', trim($match[2]));
+            return $match[1] . implode(' ', array_map(function ($token) use ($prefix) {
+                return $prefix . $token;
+            }, $tokens)) . $match[3];
+        }, $svg);
+
+        $svg = preg_replace_callback('/<style\b[^>]*>.*?<\/style>/is', function ($style) use ($names, $prefix) {
+            return preg_replace_callback('/\.(-?[_a-zA-Z][\w-]*)/', function ($match) use ($names, $prefix) {
+                return in_array($match[1], $names, true) ? '.' . $prefix . $match[1] : $match[0];
+            }, $style[0]);
+        }, $svg);
+    }
+
+    return $svg;
+}
+////////////////////////////////////////////////////////////////////////////////
+
+// Client Logo Dynamic Fix and Sizing //
+function axis_client_logo($slug)
+{
+    static $count = 0;
+
+    $attachment_id = axis_media_id($slug);
+
+    if (!$attachment_id) {
         return '';
     }
 
-    return '<span class="axis-svg-icon">' . file_get_contents($file) . '</span>';
-}
+    $name = get_the_title($attachment_id);
 
-function axis_equipment_visual($media_slug, $fallback)
-{
-    $media = axis_icon($media_slug);
+    if (get_post_mime_type($attachment_id) === 'image/svg+xml') {
+        $file_path = get_attached_file($attachment_id);
 
-    if (strpos($media, '<!--') === 0) {
-        return axis_theme_svg($fallback);
+        if ($file_path && is_readable($file_path)) {
+            $count++;
+            $svg = axis_svg_viewbox(axis_svg_scope(axis_svg_clean(file_get_contents($file_path)), 'axl' . $count . '-'));
+            $svg = preg_replace('/<svg\b/i', '<svg role="img" aria-label="' . esc_attr($name) . '"', $svg, 1);
+
+            return '<span class="axis-svg-icon">' . $svg . '</span>';
+        }
     }
 
-    return $media;
+    return wp_get_attachment_image($attachment_id, 'medium', false, array(
+        'alt'     => $name,
+        'loading' => 'lazy',
+    ));
 }
+////////////////////////////////////////////////////////////////////////////////
 
 function axis_or_system_label($system)
 {
@@ -812,26 +887,27 @@ function axis_or_system_label($system)
     return isset($legacy[$system]) ? $legacy[$system] : $system;
 }
 
-function axis_icon($slug, $custom_class = '')
+function axis_media_id($slug)
 {
-
-
-
     global $wpdb;
+
+    static $cache = array();
 
     $clean_slug = sanitize_title($slug);
 
+    if (!array_key_exists($clean_slug, $cache)) {
+        $cache[$clean_slug] = (int) $wpdb->get_var($wpdb->prepare(
+            "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_name LIKE %s LIMIT 1",
+            '%' . $wpdb->esc_like($clean_slug) . '%'
+        ));
+    }
 
+    return $cache[$clean_slug];
+}
 
-    $attachement_id = $wpdb->get_var($wpdb->prepare(
-
-        "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_name LIKE %s LIMIT 1",
-
-        '%' . $wpdb->esc_like($clean_slug) . '%'
-
-    ));
-
-
+function axis_icon($slug, $custom_class = '')
+{
+    $attachement_id = axis_media_id($slug);
 
     if (!empty($attachement_id)) {
 
@@ -871,24 +947,55 @@ function axis_icon($slug, $custom_class = '')
 
 // Identify Post Taxonomies for Custom Post Type pages (News and Projects) //
 
-function axis_post_categories()
+function axis_get_post_terms_html($taxonomy = '', $class = '')
 {
+    $post_id = get_the_ID();
 
-    $post_id   = get_the_ID();
-    $post_type = get_post_type($post_id);
+    if (!$taxonomy) {
+        $post_type = get_post_type($post_id);
 
-    if (!$post_type) return;
+        if (!$post_type) {
+            return '';
+        }
 
-    $taxonomies = get_object_taxonomies($post_type);
+        $exclude = array('language', 'post_translations', 'term_language', 'term_translations', 'post_format');
+        $valid_taxonomies = array_diff(get_object_taxonomies($post_type), $exclude);
 
-    $exclude = array('language', 'post_translations', 'term_language', 'term_translations', 'post_format');
-    $valid_taxonomies = array_diff($taxonomies, $exclude);
+        if (empty($valid_taxonomies)) {
+            return '';
+        }
 
-    if (!empty($valid_taxonomies)) {
-
-        $target_taxonomy = in_array('category', $valid_taxonomies) ? 'category' : reset($valid_taxonomies);
-        the_terms($post_id, $target_taxonomy, '', ' ');
+        $taxonomy = in_array('category', $valid_taxonomies, true) ? 'category' : reset($valid_taxonomies);
     }
+
+    $terms = get_the_terms($post_id, $taxonomy);
+
+    if (empty($terms) || is_wp_error($terms)) {
+        return '';
+    }
+
+    usort($terms, function ($first, $second) {
+        return ((int) $first->parent !== 0) - ((int) $second->parent !== 0);
+    });
+
+    $html = '';
+
+    foreach ($terms as $term) {
+        $link = get_term_link($term);
+
+        if (is_wp_error($link)) {
+            continue;
+        }
+
+        $html .= '<a href="' . esc_url($link) . '"' . ($class ? ' class="' . esc_attr($class) . '"' : '') . ' rel="tag">' . esc_html($term->name) . '</a>';
+    }
+
+    return $html;
+}
+
+function axis_post_categories($taxonomy = '', $class = '')
+{
+    echo axis_get_post_terms_html($taxonomy, $class);
 }
 
 /////////////////////////////////////////////////////////////////////////
@@ -928,6 +1035,7 @@ function axis_contact_options()
     );
 }
 
+// Custom Multiple Checkboxes for Contact Form //
 function axis_contact_selection($group)
 {
     $options = axis_contact_options();
@@ -955,6 +1063,7 @@ function axis_contact_selection($group)
     <?php
 }
 
+// Rendering Custom Checkboxes for Contact Form //
 function axis_contact_posted_selection($group)
 {
     $options = axis_contact_options();
@@ -1803,147 +1912,59 @@ add_shortcode('axis_team_cards', 'axis_team_shortcode');
 
 function axis_custom_pagination($custom_query = null)
 {
-
-
-
     global $wp_query;
 
-    $query = $custom_query ? $custom_query : $wp_query;
+    $query       = $custom_query ? $custom_query : $wp_query;
+    $total_pages = $query ? (int) $query->max_num_pages : 0;
 
+    if ($total_pages <= 1) {
+        return;
+    }
 
-
-    $total_pages = $query->max_num_pages;
-
-    if ($total_pages <= 1) return;
-
-
-
-    $paged = get_query_var('paged') ? get_query_var('paged') : (get_query_var('page') ? get_query_var('page') : 1);
-
-
-
-    $big = 999999999999;
+    $paged = max(1, (int) (get_query_var('paged') ? get_query_var('paged') : get_query_var('page')));
+    $big   = 999999999;
 
     $page_links = paginate_links(array(
-
-
-
-        'base' => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
-
-        'format' => '?paged=%#%',
-
-        'current' => max(1, $paged),
-
-        'total' => $total_pages,
-
+        'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
+        'format'    => '?paged=%#%',
+        'current'   => $paged,
+        'total'     => $total_pages,
         'prev_next' => false,
-
-        'type' => 'array',
-
-        'mid_size' => 1,
-
-        'end_size' => 1
-
-
-
+        'type'      => 'array',
+        'mid_size'  => 1,
+        'end_size'  => 1,
     ));
+    ?>
 
-
-
-    $prev_url = get_pagenum_link($paged - 1);
-
-    $next_url = get_pagenum_link($paged + 1);
-
-?>
-
-
-
-    <div class="custom-pagination">
-
-
-
-        <!-- Previous Button -->
+    <nav class="custom-pagination" aria-label="<?php esc_attr_e('Pagination', 'axis-theme'); ?>">
 
         <?php if ($paged > 1) : ?>
-
-            <a href="<?php echo esc_url($prev_url) ?>" class="pagination-button prev-arrow">
-
-                <?php echo axis_icon('left-arrow'); ?>
-
-            </a>
-
+            <a href="<?php echo esc_url(get_pagenum_link($paged - 1)); ?>" class="pagination-button prev-arrow" aria-label="<?php esc_attr_e('Previous page', 'axis-theme'); ?>"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <?php else : ?>
-
-            <span class="pagination-button prev-arrow disabled">
-
-                <?php echo axis_icon('left-arrow'); ?>
-
-            </span>
-
+            <span class="pagination-button prev-arrow is-disabled" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <?php endif; ?>
-
-
-
-        <!-- Pagination Links -->
 
         <div class="pagination-links">
-
-
-
-            <?php if (is_array($page_links)) {
-
-
-
-                foreach ($page_links as $link) {
-
-
-
-                    if (strpos($link, 'current') !== false) {
-
-                        echo '<a class="num-link num-active">' . strip_tags($link) . '</a>';
-                    } else {
-
-                        echo str_replace('page-numbers', 'num-link', $link);
-                    }
-                }
-            } ?>
-
-
-
+            <?php foreach ((array) $page_links as $link) : ?>
+                <?php if (strpos($link, 'current') !== false) : ?>
+                    <span class="num-link num-active" aria-current="page"><?php echo esc_html(wp_strip_all_tags($link)); ?></span>
+                <?php elseif (strpos($link, 'dots') !== false) : ?>
+                    <span class="num-link num-dots">&hellip;</span>
+                <?php else : ?>
+                    <?php echo str_replace('page-numbers', 'num-link', $link); ?>
+                <?php endif; ?>
+            <?php endforeach; ?>
         </div>
 
-
-
-        <!-- Next Button -->
-
         <?php if ($paged < $total_pages) : ?>
-
-            <a href="<?php echo esc_url($next_url); ?>" class="pagination-button next-arrow">
-
-                <?php echo axis_icon('right-arrow'); ?>
-
-            </a>
-
+            <a href="<?php echo esc_url(get_pagenum_link($paged + 1)); ?>" class="pagination-button next-arrow" aria-label="<?php esc_attr_e('Next page', 'axis-theme'); ?>"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <?php else : ?>
-
-            <span class="pagination-button next-arrow disabled">
-
-                <?php echo axis_icon('right-arrow'); ?>
-
-            </span>
-
+            <span class="pagination-button next-arrow is-disabled" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <?php endif; ?>
 
-
-
-    </div>
-
-
+    </nav>
 
     <?php
-
-
-
 }
 
 /////////////////////////////////////////////////////////////////////////
