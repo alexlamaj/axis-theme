@@ -26,6 +26,12 @@ $axis_equip = wp_parse_args($axis_equip, array(
     'features' => array()
 ));
 
+$axis_gallery = (array) $axis_equip['images'];
+
+if (isset($axis_gallery['img1']) || isset($axis_gallery['img2']) || isset($axis_gallery['img3'])) {
+    $axis_gallery = array($axis_gallery);
+}
+
 get_header(); ?>
 
 <div class="page-layout">
@@ -51,13 +57,15 @@ get_header(); ?>
 
             <div class="equipment-gallery">
 
-                <?php foreach ((array) $axis_equip['images'] as $img) : ?>
+                <?php foreach ($axis_gallery as $img) : ?>
                     <?php if (!is_array($img)) continue; ?>
                     <?php if (!empty($img['img1'])) : ?><div class="equipment-img"><?php echo axis_icon($img['img1']); ?></div><?php endif; ?>
-                    <div class="equipment-img-row">
-                        <?php if (!empty($img['img2'])) : ?><div class="equipment-img"><?php echo axis_icon($img['img2']); ?></div><?php endif; ?>
-                        <?php if (!empty($img['img3'])) : ?><div class="equipment-img"><?php echo axis_icon($img['img3']); ?></div><?php endif; ?>
-                    </div>
+                    <?php if (!empty($img['img2']) || !empty($img['img3'])) : ?>
+                        <div class="equipment-img-row">
+                            <?php if (!empty($img['img2'])) : ?><div class="equipment-img"><?php echo axis_icon($img['img2']); ?></div><?php endif; ?>
+                            <?php if (!empty($img['img3'])) : ?><div class="equipment-img"><?php echo axis_icon($img['img3']); ?></div><?php endif; ?>
+                        </div>
+                    <?php endif; ?>
                 <?php endforeach; ?>
 
             </div>
