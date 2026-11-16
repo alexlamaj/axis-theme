@@ -895,6 +895,10 @@ function axis_media_id($slug)
 
     $clean_slug = sanitize_title($slug);
 
+    if ($clean_slug === '') {
+        return 0;
+    }
+
     if (!array_key_exists($clean_slug, $cache)) {
         $cache[$clean_slug] = (int) $wpdb->get_var($wpdb->prepare(
             "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_name LIKE %s LIMIT 1",
@@ -996,6 +1000,35 @@ function axis_get_post_terms_html($taxonomy = '', $class = '')
 function axis_post_categories($taxonomy = '', $class = '')
 {
     echo axis_get_post_terms_html($taxonomy, $class);
+}
+
+function axis_short_title($post = null, $length = 60)
+{
+    $title = trim(wp_strip_all_tags(html_entity_decode(get_the_title($post), ENT_QUOTES, 'UTF-8')));
+    $length = (int) apply_filters('axis_short_title_length', $length, $post);
+
+    if ($length < 1 || mb_strlen($title, 'UTF-8') <= $length) {
+        return $title;
+    }
+
+    $cut = mb_substr($title, 0, $length, 'UTF-8');
+    $next = mb_substr($title, $length, 1, 'UTF-8');
+
+    if (!preg_match('/^\s$/u', $next)) {
+        $word_cut = preg_replace('/\s+\S*$/u', '', $cut);
+        if (mb_strlen($word_cut, 'UTF-8') >= $length * 0.6) {
+            $cut = $word_cut;
+        }
+    }
+
+    $cut = preg_replace('/[\s.,;:!?·\-–—\/&(\[«"\']+$/u', '', $cut);
+
+    return $cut . '…';
+}
+
+function axis_the_short_title($post = null, $length = 60)
+{
+    echo esc_html(axis_short_title($post, $length));
 }
 
 /////////////////////////////////////////////////////////////////////////

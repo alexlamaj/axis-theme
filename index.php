@@ -63,7 +63,7 @@
                         <div class="post-date"><?php echo esc_html($post_date); ?></div>
                     </div>
 
-                    <div class="post-title"><?php the_title(); ?></div>
+                    <div class="post-title"><?php axis_the_short_title(null, 70); ?></div>
                     <div class="post-excerpt"><?php the_excerpt(); ?></div>
 
                 </a>

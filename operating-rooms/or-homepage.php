@@ -12,17 +12,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 $paths = [
-	'walls'       => 'vaelma-modular-wall-system/',
-	'ceiling'     => 'ceiling/',
-	'floor'       => 'floor-system/',
-	'doors'       => 'hermetic-doors/',
-	'lights'      => 'lights/',
-	'recessed'    => 'recessed-led-lighting/',
-	'laminar'     => 'laminar-flow-system/',
-	'gases'       => 'medical-gases/',
-	'control'     => 'control-panel/',
-	'integration' => 'integration-system/',
-	'scrub'       => 'scrub-units/',
+	'walls'       => 'services-features/#features-vaelma',
+	'ceiling'     => 'services-features/#features-ceiling',
+	'floor'       => 'services-features/#features-floor',
+	'doors'       => 'services-features/#features-doors',
+	'lights'      => 'services-features/#features-lights',
+	'recessed'    => 'services-features/#features-led',
+	'laminar'     => 'services-features/#features-laminar',
+	'gases'       => 'services-features/#features-gases',
+	'control'     => 'services-features/#features-control',
+	'integration' => 'services-features/#features-integration',
+	'scrub'       => 'services-features/#features-scrub',
 ];
 
 $model_file = get_theme_file_path( 'assets/models/ot.glb' );
@@ -32,57 +32,57 @@ $systems = [
 	[
 		'id'      => 'walls',
 		'label'   => __( 'VAELMA Modular Walls', 'axis-theme' ),
-		'title'   => __( 'Flush stainless steel, HPL, glass or SMS panels on a steel frame. Sealed against contaminated air and removable one panel at a time.', 'axis-theme' ),
-		'summary' => __( '±25 mm floor levelling, approximately', 'axis-theme' ),
+		'title'   => __( 'Hygienic walls that go up fast, sit perfectly flat and can be opened for service without demolition.', 'axis-theme' ),
+		'summary' => __( 'Modularity, Individual access for maintenance', 'axis-theme' ),
 	],
 	[
 		'id'      => 'ceiling',
 		'label'   => __( 'Ceiling', 'axis-theme' ),
-		'title'   => __( 'Removable panels on the same grid as the walls, sealed and flush, with no exposed edges.', 'axis-theme' ),
-		'summary' => __( 'Class 0 or 1 fire reaction of every component', 'axis-theme' ),
+		'title'   => __( 'Metal ceilings with integrated lighting for operating rooms and cleanrooms. Gasketed panels limit air exchange with the ceiling void, while removable modules provide access for maintenance.', 'axis-theme' ),
+		'summary' => __( 'Airtight Design', 'axis-theme' ),
 	],
 	[
 		'id'      => 'floor',
 		'label'   => __( 'Floor System', 'axis-theme' ),
-		'title'   => __( 'Antistatic and conductive flooring that carries static charge safely away from the theatre.', 'axis-theme' ),
-		'summary' => __( '5×10⁴ to 10⁶ Ω conductive floor resistance', 'axis-theme' ),
+		'title'   => __( 'Permanently conductive vinyl flooring for operating rooms, combining static control with durable, easy-to-clean surfaces. Welded joints and coved edges support hygiene and simplify daily maintenance.', 'axis-theme' ),
+		'summary' => __( 'Conductivity, Conductive floor - Static control', 'axis-theme' ),
 	],
 	[
 		'id'      => 'doors',
 		'label'   => __( 'Hermetic Doors', 'axis-theme' ),
-		'title'   => __( 'Hermetic sliding doors with an antibacterial surface. They limit air leakage between the theatre and its surroundings.', 'axis-theme' ),
-		'summary' => __( '99.9% of bacteria killed in 24 hours, as stated', 'axis-theme' ),
+		'title'   => __( 'Automatic hermetic sliding doors for operating rooms and controlled environments. Seals on all four sides help maintain room pressure differentials, while flush surfaces allow easy cleaning.', 'axis-theme' ),
+		'summary' => __( '4-Sided Seal, Supports room pressure control', 'axis-theme' ),
 	],
 	[
 		'id'      => 'lights',
 		'label'   => __( 'Surgical Lights', 'axis-theme' ),
-		'title'   => __( 'LED surgical lights with shadow management and a variable light field, mounted and wired together with the ceiling.', 'axis-theme' ),
-		'summary' => __( 'Up to 160,000 lux on the operating field', 'axis-theme' ),
+		'title'   => __( 'Precision LED surgical lighting with adjustable intensity, field size, and colour temperature. Uniform illumination and high colour rendering support clear visibility, with intuitive controls for easy adjustment.', 'axis-theme' ),
+		'summary' => __( 'Ra ≥96, High colour rendering', 'axis-theme' ),
 	],
 	[
 		'id'      => 'recessed',
 		'label'   => __( 'Recessed LED Lighting', 'axis-theme' ),
-		'title'   => __( 'Sealed LED luminaires set flush into the ceiling grid, with an opal diffuser for even, glare-free light across the whole room.', 'axis-theme' ),
-		'summary' => __( '600×600 mm recessed grid fits the opal luminaire', 'axis-theme' ),
+		'title'   => __( 'Integrated LED ceiling lighting for operating rooms and cleanrooms, with sealed construction and a choice of optics, colour temperatures, and controls to suit each space.', 'axis-theme' ),
+		'summary' => __( 'IP65, Dust and water jet protection', 'axis-theme' ),
 	],
 	[
 		'id'      => 'laminar',
 		'label'   => __( 'Laminar Flow System', 'axis-theme' ),
 		'short'   => __( 'Laminar Flow', 'axis-theme' ),
-		'title'   => __( 'Vertical, turbulence-free airflow over the operating field. Axis supplies, installs and builds the full system.', 'axis-theme' ),
-		'summary' => __( 'Vertical turbulence-free airflow', 'axis-theme' ),
+		'title'   => __( 'HEPA-filtered air delivered in a controlled downward flow over the operating zone. Ceiling systems combine high-efficiency filtration with a choice of diffuser surfaces, sized to suit the room layout and ventilation requirements.', 'axis-theme' ),
+		'summary' => __( 'H14 HEPA turbulence-free airflow', 'axis-theme' ),
 	],
 	[
 		'id'      => 'gases',
 		'label'   => __( 'Medical Gases', 'axis-theme' ),
-		'title'   => __( 'Complete medical gas systems, down to the outlets at the final delivery points.', 'axis-theme' ),
-		'summary' => __( '2-part outlets: a base and a finishing part', 'axis-theme' ),
+		'title'   => __( 'We supply and install medical gas pipelines, terminal outlets, and ceiling pendants, in accordance with applicable regulations and project specifications.', 'axis-theme' ),
+		'summary' => __( 'Integrated Supply', 'axis-theme' ),
 	],
 	[
 		'id'      => 'control',
 		'label'   => __( 'Control Panel', 'axis-theme' ),
-		'title'   => __( 'One panel for signals, alarms and information. Technical staff reach every subsystem without opening the wall.', 'axis-theme' ),
-		'summary' => __( '1 panel for signals, alarms and information', 'axis-theme' ),
+		'title'   => __( 'A wall-mounted touchscreen gives surgical teams one place to adjust room settings, check live readings, and view alarms.', 'axis-theme' ),
+		'summary' => __( 'Room controls, live readings, and alarms', 'axis-theme' ),
 	],
 	[
 		'id'      => 'integration',
@@ -93,8 +93,8 @@ $systems = [
 	[
 		'id'      => 'scrub',
 		'label'   => __( 'Scrub Units', 'axis-theme' ),
-		'title'   => __( 'Electronic hand-wash units in stainless steel or SMS, with a smooth 30° angled panel that stops dirt building up.', 'axis-theme' ),
-		'summary' => __( '30° panel angle, so dirt cannot settle', 'axis-theme' ),
+		'title'   => __( 'Stainless steel stations for surgical hand and forearm washing. Deep basins help contain splashes, and smooth surfaces make cleaning easier.', 'axis-theme' ),
+		'summary' => __( 'AISI 304 / 316 - SMS', 'axis-theme' ),
 	],
 ];
 
@@ -112,8 +112,8 @@ get_header('or');
 	<div class="ot-hero__wrap">
 
 		<div class="ot-hero__top">
-			<h1 id="ot-hero-title"><?php esc_html_e( 'Operating Theaters, Built in Turn-Key', 'axis-theme' ); ?></h1>
-			<p class="ot-hero__lead"><?php esc_html_e( 'One team plans, builds, equips and certifies the whole room.', 'axis-theme' ); ?></p>
+			<h1 id="ot-hero-title"><?php esc_html_e( 'Turn-key Operating Rooms', 'axis-theme' ); ?></h1>
+			<p class="ot-hero__lead"><?php esc_html_e( 'One team to plan, build, equip, and commission your operating room.', 'axis-theme' ); ?></p>
 		</div>
 
 		<div class="stage"
@@ -171,7 +171,7 @@ get_header('or');
         <div class="intro-stroke"></div>
 
         <div class="intro-item">
-            <div class="intro-title"><?php _e('3    Certify', 'axis-theme'); ?></div>
+            <div class="intro-title"><?php _e('3    Commission', 'axis-theme'); ?></div>
             <div class="intro-text"><?php _e('We test and commission the completed suite against project specifications, applicable standards, and sterility requirements. We support certification and hand over the room ready for use.', 'axis-theme'); ?></div>
         </div>
 
@@ -184,7 +184,7 @@ get_header('or');
 
     <div class="cc-content">
 
-        <div class="cc-heading"><?php _e('Certified Management Systems', 'axis-theme'); ?></div>
+        <div class="cc-heading"><?php _e('ISO Management Systems', 'axis-theme'); ?></div>
 
         <div class="certifications">
 

@@ -1784,6 +1784,7 @@ form {
   }
 
   .certifications {
+    flex-wrap: wrap;
     gap: 10px;
   }
 
@@ -2110,8 +2111,13 @@ form {
     gap: 20px;
   }
 
-  .project-card {
+  .project-card,
+  .project-card:nth-child(4n + 1),
+  .project-card:nth-child(4n + 4) {
+    width: 100%;
+    max-width: 100%;
     min-height: 250px;
+    aspect-ratio: auto;
     grid-column: auto;
   }
 

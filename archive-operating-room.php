@@ -31,7 +31,7 @@
             </div>
 
             <div class="project-details">
-                <div class="project-title"><?php the_title(); ?></div>
+                <div class="project-title"><?php axis_the_short_title(null, 80); ?></div>
                 <div class="project-client"><?php echo esc_html($client_name); ?></div>
             </div>
 
