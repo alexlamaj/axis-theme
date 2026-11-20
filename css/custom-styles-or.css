@@ -611,7 +611,7 @@ article.is-visible {
 
 .scard {
   width: 100%;
-  height: 320px;
+  height: 220px;
   padding: 20px;
   box-sizing: border-box;
   border: none;
@@ -1427,6 +1427,7 @@ form {
   flex-direction: row;
   justify-content: flex-end;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   z-index: 5;
 }
@@ -2293,10 +2294,6 @@ form {
 
   .tk-project-title {
     font-size: 23px;
-  }
-
-  .scard {
-    height: 360px;
   }
 
   .sol-hero {

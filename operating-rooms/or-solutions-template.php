@@ -150,7 +150,10 @@ get_header('or');
     <section class="sol-section" style="border: none;" id="sol-overview">
         <div class="section-content">
 
-            <div class="section-title"><?php _e('Overview', 'axis-theme'); ?></div>
+            <div class="overview-row">
+                <div class="section-title" style="width: 100%"><?php _e('Overview', 'axis-theme'); ?></div>
+                <div class="section-title" style="width: 100%"><?php _e('Components', 'axis-theme'); ?></div>
+            </div>
 
             <div class="overview-row">
                 <div class="overview-text"><?php echo esc_html($overview_text); ?></div>

@@ -12,17 +12,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
 $paths = [
-	'walls'       => 'services-features/#features-vaelma',
-	'ceiling'     => 'services-features/#features-ceiling',
-	'floor'       => 'services-features/#features-floor',
-	'doors'       => 'services-features/#features-doors',
-	'lights'      => 'services-features/#features-lights',
-	'recessed'    => 'services-features/#features-led',
-	'laminar'     => 'services-features/#features-laminar',
-	'gases'       => 'services-features/#features-gases',
-	'control'     => 'services-features/#features-control',
-	'integration' => 'services-features/#features-integration',
-	'scrub'       => 'services-features/#features-scrub',
+	'walls'       => 'services-products/#features-vaelma',
+	'ceiling'     => 'services-products/#features-ceiling',
+	'floor'       => 'services-products/#features-floor',
+	'doors'       => 'services-products/#features-doors',
+	'lights'      => 'services-products/#features-lights',
+	'recessed'    => 'services-products/#features-led',
+	'laminar'     => 'services-products/#features-laminar',
+	'gases'       => 'services-products/#features-gases',
+	'control'     => 'services-products/#features-control',
+	'integration' => 'services-products/#features-integration',
+	'scrub'       => 'services-products/#features-scrub',
 ];
 
 $model_file = get_theme_file_path( 'assets/models/ot.glb' );

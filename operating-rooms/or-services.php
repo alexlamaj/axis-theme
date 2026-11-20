@@ -22,41 +22,18 @@ get_header('or');
     <section class="services">
 
         <div class="scard">
-
-            <div class="scard-title"><?php _e('Project Planning', 'axis-theme'); ?></div>
-            <div class="scard-text"><?php _e('We settle scope, budget and expectations before anything is built.', 'axis-theme'); ?></div>
-
-            <ul class="scard-list">
-                <li><?php _e('Financial and technical estimates from our project managers', 'axis-theme'); ?></li>
-                <li><?php _e('Layouts and drawings by architects and interior designers, to international or local standards', 'axis-theme'); ?></li>
-                <li><?php _e('Close work with the hospital staff who will use the rooms', 'axis-theme'); ?></li>
-            </ul>
-
+            <div class="scard-title"><?php _e('Plan', 'axis-theme'); ?></div>
+            <div class="scard-text"><?php _e('We work with your surgical team to define the scope, budget, and layout, then develop the specifications and cost estimates.', 'axis-theme'); ?></div>
         </div>
 
         <div class="scard">
-
-            <div class="scard-title"><?php _e('Construction & Renovation', 'axis-theme'); ?></div>
-            <div class="scard-text"><?php _e('New rooms, and existing ones converted into hybrid or digital rooms.', 'axis-theme'); ?></div>
-
-            <ul class="scard-list">
-                <li><?php _e('All nine systems supplied and installed by one team', 'axis-theme'); ?></li>
-                <li><?php _e('Turn-key delivery, from the shell to a working room', 'axis-theme'); ?></li>
-                <li><?php _e('The same approach for ICUs, recovery units, X-ray rooms, clean rooms and one-day clinics', 'axis-theme'); ?></li>
-            </ul>
-
+            <div class="scard-title"><?php _e('Build', 'axis-theme'); ?></div>
+            <div class="scard-text"><?php _e('We manage all construction and infrastructure works, from installing our VAELMA modular walls to integrating building services and surgical equipment.', 'axis-theme'); ?></div>
         </div>
 
         <div class="scard">
-
-            <div class="scard-title"><?php _e('Commissioning & Certification', 'axis-theme'); ?></div>
-            <div class="scard-text"><?php _e('We test the finished room and support certification before handover.', 'axis-theme'); ?></div>
-
-            <ul class="scard-list">
-                <li><?php _e('Commissioning of the completed room', 'axis-theme'); ?></li>
-                <li><?php _e('GMP and GACP certification support where the project requires it', 'axis-theme'); ?></li>
-            </ul>
-
+            <div class="scard-title"><?php _e('Commission', 'axis-theme'); ?></div>
+            <div class="scard-text"><?php _e('We test and commission the completed suite against project specifications, applicable standards, and sterility requirements. We support certification and hand over the room ready for use.', 'axis-theme'); ?></div>
         </div>
 
     </section>
@@ -71,15 +48,15 @@ get_header('or');
                 <ul class="features-list">
                     <li><a href="#features-vaelma" class="features-link" data-target="features-vaelma"><?php _e('VAELMA Modular Walls', 'axis-theme'); ?></a></li>
                     <li><a href="#features-ceiling" class="features-link" data-target="features-ceiling"><?php _e('Ceiling', 'axis-theme'); ?></a></li>
+                    <li><a href="#features-led" class="features-link" data-target="features-led"><?php _e('Recessed LED Lighting', 'axis-theme'); ?></a></li>
                     <li><a href="#features-floor" class="features-link" data-target="features-floor"><?php _e('Floor System', 'axis-theme'); ?></a></li>
                     <li><a href="#features-doors" class="features-link" data-target="features-doors"><?php _e('Hermetic Doors', 'axis-theme'); ?></a></li>
-                    <li><a href="#features-lights" class="features-link" data-target="features-lights"><?php _e('Surgical Lights', 'axis-theme'); ?></a></li>
-                    <li><a href="#features-led" class="features-link" data-target="features-led"><?php _e('Recessed LED Lighting', 'axis-theme'); ?></a></li>
                     <li><a href="#features-laminar" class="features-link" data-target="features-laminar"><?php _e('Laminar Flow', 'axis-theme'); ?></a></li>
                     <li><a href="#features-gases" class="features-link" data-target="features-gases"><?php _e('Medical Gases', 'axis-theme'); ?></a></li>
                     <li><a href="#features-control" class="features-link" data-target="features-control"><?php _e('Control Panel', 'axis-theme'); ?></a></li>
                     <li><a href="#features-integration" class="features-link" data-target="features-integration"><?php _e('Integration System', 'axis-theme'); ?></a></li>
                     <li><a href="#features-scrub" class="features-link" data-target="features-scrub"><?php _e('Scrub Units', 'axis-theme'); ?></a></li>
+                    <li><a href="#features-lights" class="features-link" data-target="features-lights"><?php _e('Surgical Lights', 'axis-theme'); ?></a></li>
                 </ul>
 
             </nav>
@@ -169,6 +146,44 @@ get_header('or');
 
             </article>
 
+            <!-- Recessed Lights -->
+            <article id="features-led" class="feature-card">
+                
+                <div class="feature-header">
+
+                    <div class="feature-intro">
+                        <div class="feature-img"><?php echo axis_icon('system-06-recessed-led-lighting'); ?></div>
+                        <div class="feature-title"><?php _e('Recessed LED Lighting', 'axis-theme'); ?></div>
+                    </div>
+
+                    <div class="feature-spec">
+                        <div class="feature-spec-head"><?php _e('IP65', 'axis-theme'); ?></div>
+                        <div class="feature-spec-text"><?php _e(' Dust and water jet protection - impermeability', 'axis-theme'); ?></div>
+                    </div>
+
+                </div>
+
+                <div class="feature-content">
+                    <div class="feature-text"><?php _e('Integrated LED ceiling lighting for operating rooms and cleanrooms, with sealed construction and a choice of optics, colour temperatures, and controls to suit each space.', 'axis-theme'); ?></div>
+                    <ul class="feature-list">
+                        <li><?php _e('Recessed installation in compatible modular ceiling systems', 'axis-theme'); ?></li>
+                        <li><?php _e('Opal or microprismatic optics', 'axis-theme'); ?></li>
+                        <li><?php _e('High colour rendering options', 'axis-theme'); ?></li>
+                        <li><?php _e('DALI dimming and emergency lighting options', 'axis-theme'); ?></li>
+                        <li><?php _e('Tunable white and RGB available in selected configurations', 'axis-theme'); ?></li>
+                    </ul>
+                </div>
+
+                <div class="feature-tabs">
+                    <div class="ftab"><?php _e('Recessed LED', 'axis-theme'); ?></div>
+                    <div class="ftab"><?php _e('Opal / Microprismatic', 'axis-theme'); ?></div>
+                    <div class="ftab"><?php _e('DALI Control', 'axis-theme'); ?></div>
+                </div>
+
+                <a href="<?php echo esc_url(axis_url('recessed-led-lighting/')); ?>" class="feature-btn"><?php _e('See Full Specification', 'axis-theme'); ?></a>
+
+            </article>
+
             <!-- Floor System -->
             <article id="features-floor" class="feature-card">
                 
@@ -245,83 +260,6 @@ get_header('or');
 
             </article>
 
-            <!-- Lights -->
-            <article id="features-lights" class="feature-card">
-                
-                <div class="feature-header">
-
-                    <div class="feature-intro">
-                        <div class="feature-img"><?php echo axis_icon('system-05-surgical-lights'); ?></div>
-                        <div class="feature-title"><?php _e('Surgical Lights', 'axis-theme'); ?></div>
-                    </div>
-
-                    <div class="feature-spec">
-                        <div class="feature-spec-head"><?php _e('Ra ≥96', 'axis-theme'); ?></div>
-                        <div class="feature-spec-text"><?php _e('High colour rendering', 'axis-theme'); ?></div>
-                    </div>
-
-                </div>
-
-                <div class="feature-content">
-                    <div class="feature-text"><?php _e('Precision LED surgical lighting with adjustable intensity, field size, and colour temperature. Uniform illumination and high colour rendering support clear visibility, with intuitive controls for easy adjustment.', 'axis-theme'); ?></div>
-                    <ul class="feature-list">
-                        <li><?php _e('Lens technology for uniform light distribution and depth illumination', 'axis-theme'); ?></li>
-                        <li><?php _e('Adjustable colour temperature from 3,500 to 5,500 K', 'axis-theme'); ?></li>
-                        <li><?php _e('High colour rendering with Ra ≥96', 'axis-theme'); ?></li>
-                        <li><?php _e('Sterilizable handle for adjusting light intensity and field size', 'axis-theme'); ?></li>
-                        <li><?php _e('Slim, easy-to-clean housing compatible with laminar airflow', 'axis-theme'); ?></li>
-                        <li><?php _e('Optional camera systems and remote wall controls', 'axis-theme'); ?></li>
-                    </ul>
-                </div>
-
-                <div class="feature-tabs">
-                    <div class="ftab"><?php _e('LED Surgical Lighting', 'axis-theme'); ?></div>
-                    <div class="ftab"><?php _e('Sterilizable Handle', 'axis-theme'); ?></div>
-                    <div class="ftab"><?php _e('Adjustable Light Field', 'axis-theme'); ?></div>
-                </div>
-
-                <a href="<?php echo esc_url(axis_url('lights/')); ?>" class="feature-btn"><?php _e('See Full Specification', 'axis-theme'); ?></a>
-
-            </article>
-
-            <!-- Recessed Lights -->
-            <article id="features-led" class="feature-card">
-                
-                <div class="feature-header">
-
-                    <div class="feature-intro">
-                        <div class="feature-img"><?php echo axis_icon('system-06-recessed-led-lighting'); ?></div>
-                        <div class="feature-title"><?php _e('Recessed LED Lighting', 'axis-theme'); ?></div>
-                    </div>
-
-                    <div class="feature-spec">
-                        <div class="feature-spec-head"><?php _e('IP65', 'axis-theme'); ?></div>
-                        <div class="feature-spec-text"><?php _e(' Dust and water jet protection - impermeability', 'axis-theme'); ?></div>
-                    </div>
-
-                </div>
-
-                <div class="feature-content">
-                    <div class="feature-text"><?php _e('Integrated LED ceiling lighting for operating rooms and cleanrooms, with sealed construction and a choice of optics, colour temperatures, and controls to suit each space.', 'axis-theme'); ?></div>
-                    <ul class="feature-list">
-                        <li><?php _e('Recessed installation in compatible modular ceiling systems', 'axis-theme'); ?></li>
-                        <li><?php _e('Opal or microprismatic optics', 'axis-theme'); ?></li>
-                        <li><?php _e('High colour rendering options', 'axis-theme'); ?></li>
-                        <li><?php _e('DALI dimming and emergency lighting options', 'axis-theme'); ?></li>
-                        <li><?php _e('Tunable white and RGB available in selected configurations', 'axis-theme'); ?></li>
-                    </ul>
-                </div>
-
-                <div class="feature-tabs">
-                    <div class="ftab"><?php _e('Recessed LED', 'axis-theme'); ?></div>
-                    <div class="ftab"><?php _e('Opal / Microprismatic', 'axis-theme'); ?></div>
-                    <div class="ftab"><?php _e('DALI Control', 'axis-theme'); ?></div>
-                </div>
-
-                <a href="<?php echo esc_url(axis_url('recessed-led-lighting/')); ?>" class="feature-btn"><?php _e('See Full Specification', 'axis-theme'); ?></a>
-
-            </article>
-
             <!-- Laminar Flow System -->
             <article id="features-laminar" class="feature-card">
                 
@@ -368,7 +306,7 @@ get_header('or');
                 <div class="feature-header">
 
                     <div class="feature-intro">
-                        <div class="feature-img"><?php echo axis_icon('system-08-medical-gases'); ?></div>
+                        <div class="feature-img"><?php echo axis_icon('medical-gases-icon'); ?></div>
                         <div class="feature-title"><?php _e('Medical Gas Systems', 'axis-theme'); ?></div>
                     </div>
 
@@ -407,7 +345,7 @@ get_header('or');
                 <div class="feature-header">
 
                     <div class="feature-intro">
-                        <div class="feature-img"><?php echo axis_icon('system-09-control-panel'); ?></div>
+                        <div class="feature-img"><?php echo axis_icon('control-panel-icon'); ?></div>
                         <div class="feature-title"><?php _e('Operating Room Control Panel', 'axis-theme'); ?></div>
                     </div>
 
@@ -447,7 +385,7 @@ get_header('or');
                 <div class="feature-header">
 
                     <div class="feature-intro">
-                        <div class="feature-img"><?php echo axis_icon('system-10-integration-system'); ?></div>
+                        <div class="feature-img"><?php echo axis_icon('integration-system-icon'); ?></div>
                         <div class="feature-title"><?php _e('Operating Room Integration System', 'axis-theme'); ?></div>
                     </div>
 
@@ -487,7 +425,7 @@ get_header('or');
                 <div class="feature-header">
 
                     <div class="feature-intro">
-                        <div class="feature-img"><?php echo axis_icon('system-11-scrub-units'); ?></div>
+                        <div class="feature-img"><?php echo axis_icon('feature-10-scrub'); ?></div>
                         <div class="feature-title"><?php _e('Scrub Units', 'axis-theme'); ?></div>
                     </div>
 
@@ -515,6 +453,45 @@ get_header('or');
                 </div>
 
                 <a href="<?php echo esc_url(axis_url('scrub-units/')); ?>" class="feature-btn"><?php _e('See Full Specification', 'axis-theme'); ?></a>
+
+            </article>
+
+            <!-- Lights -->
+            <article id="features-lights" class="feature-card">
+                
+                <div class="feature-header">
+
+                    <div class="feature-intro">
+                        <div class="feature-img"><?php echo axis_icon('system-05-surgical-lights'); ?></div>
+                        <div class="feature-title"><?php _e('Surgical Lights', 'axis-theme'); ?></div>
+                    </div>
+
+                    <div class="feature-spec">
+                        <div class="feature-spec-head"><?php _e('Ra ≥96', 'axis-theme'); ?></div>
+                        <div class="feature-spec-text"><?php _e('High colour rendering', 'axis-theme'); ?></div>
+                    </div>
+
+                </div>
+
+                <div class="feature-content">
+                    <div class="feature-text"><?php _e('Precision LED surgical lighting with adjustable intensity, field size, and colour temperature. Uniform illumination and high colour rendering support clear visibility, with intuitive controls for easy adjustment.', 'axis-theme'); ?></div>
+                    <ul class="feature-list">
+                        <li><?php _e('Lens technology for uniform light distribution and depth illumination', 'axis-theme'); ?></li>
+                        <li><?php _e('Adjustable colour temperature from 3,500 to 5,500 K', 'axis-theme'); ?></li>
+                        <li><?php _e('High colour rendering with Ra ≥96', 'axis-theme'); ?></li>
+                        <li><?php _e('Sterilizable handle for adjusting light intensity and field size', 'axis-theme'); ?></li>
+                        <li><?php _e('Slim, easy-to-clean housing compatible with laminar airflow', 'axis-theme'); ?></li>
+                        <li><?php _e('Optional camera systems and remote wall controls', 'axis-theme'); ?></li>
+                    </ul>
+                </div>
+
+                <div class="feature-tabs">
+                    <div class="ftab"><?php _e('LED Surgical Lighting', 'axis-theme'); ?></div>
+                    <div class="ftab"><?php _e('Sterilizable Handle', 'axis-theme'); ?></div>
+                    <div class="ftab"><?php _e('Adjustable Light Field', 'axis-theme'); ?></div>
+                </div>
+
+                <a href="<?php echo esc_url(axis_url('lights/')); ?>" class="feature-btn"><?php _e('See Full Specification', 'axis-theme'); ?></a>
 
             </article>
 
