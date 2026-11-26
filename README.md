@@ -4,11 +4,10 @@
 ![PHP](https://img.shields.io/badge/PHP-8.x-777BB4?logo=php&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
 ![CSS3](https://img.shields.io/badge/CSS3-Custom_Styles-1572B6?logo=css3&logoColor=white)
-![Elementor](https://img.shields.io/badge/Elementor-Compatible-92003B?logo=elementor&logoColor=white)
 
 A bespoke WordPress theme developed for **Axis Medical**, specializing in medical infrastructure, specialized healthcare construction, and hospital equipment solutions.
 
-This theme combines a custom lightweight PHP framework with modern JavaScript interactivity and responsive HTML/CSS designs, complemented by flexible Elementor page builder integrations.
+This theme combines a custom lightweight PHP framework with modern JavaScript interactivity and responsive HTML/CSS designs.
 
 ---
 
@@ -27,8 +26,5 @@ This theme combines a custom lightweight PHP framework with modern JavaScript in
 * **Bespoke UI/UX:** Tailored layouts designed specifically for corporate healthcare presentation.
 * **Responsive Layouts:** Mobile-first, fluid layout grids designed with custom CSS.
 * **Optimized Rendering:** Minimal external UI dependency overhead for quick paint times and high Google Lighthouse performance scores.
-
-### 🧩 Hybrid Elementor Integration
-* **Flexible Page Building:** Custom page templates configured to allow content managers to tweak select sections using Elementor while preserving strict code-level layout boundaries.
 
 ---

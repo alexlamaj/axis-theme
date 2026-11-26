@@ -151,24 +151,28 @@ get_header('or');
         <div class="section-content">
 
             <div class="overview-row">
-                <div class="section-title" style="width: 100%"><?php _e('Overview', 'axis-theme'); ?></div>
-                <div class="section-title" style="width: 100%"><?php _e('Components', 'axis-theme'); ?></div>
-            </div>
 
-            <div class="overview-row">
-                <div class="overview-text"><?php echo esc_html($overview_text); ?></div>
+                <div class="overview-column">
+                    <div class="section-title" style="width: 100%"><?php _e('Overview', 'axis-theme'); ?></div>
+                    <div class="overview-text"><?php echo esc_html($overview_text); ?></div>
+                </div>
 
-                <ul class="sol-list">
-                    <?php foreach ($items as $item) : ?>
-                        <li><?php echo esc_html($item); ?></li>
-                    <?php endforeach; ?>
-                </ul>
+                <div class="overview-column">
+                    <div class="section-title" style="width: 100%"><?php _e('Components', 'axis-theme'); ?></div>
+                    <ul class="sol-list">
+                        <?php foreach ($items as $item) : ?>
+                            <li><?php echo esc_html($item); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+
             </div>
 
         </div>
     </section>
 
     <!-- Specifications -->
+     <?php if ($spec_groups) : ?>
     <section class="sol-section" id="sol-specifications">
         <div class="section-content">
 
@@ -197,8 +201,10 @@ get_header('or');
 
         </div>
     </section>
+    <?php endif; ?>
 
     <!-- Materials -->
+    <?php if ($materials) : ?>
     <section class="sol-section" id="sol-materials">
         <div class="section-content">
 
@@ -216,6 +222,7 @@ get_header('or');
 
         </div>
     </section>
+    <?php endif; ?>
 
     <!-- Installation -->
     <?php if ($installation) : ?>

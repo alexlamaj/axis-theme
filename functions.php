@@ -1,6 +1,7 @@
 <?php
 
 require_once get_theme_file_path('inc/axis-links.php');
+require_once get_theme_file_path('inc/whx-popup.php');
 
 
 

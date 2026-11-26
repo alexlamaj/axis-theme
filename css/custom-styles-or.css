@@ -1182,6 +1182,13 @@ form {
   gap: 100px;
 }
 
+.overview-column {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
 .overview-text {
   width: 100%;
   color: var(--color-black);
@@ -1574,6 +1581,7 @@ form {
 .post-systems-container {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   gap: 15px;
 }
 
@@ -2171,8 +2179,7 @@ form {
     width: 100%;
     flex-direction: row;
     justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+    align-items: flex-start;
   }
 
   .meta-el {

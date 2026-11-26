@@ -3904,7 +3904,6 @@ a.num-link:active {
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 20px;
   }
 
   .meta-element {
@@ -6863,3 +6862,4 @@ a.num-link:active {
     display: none;
   }
 }
+
