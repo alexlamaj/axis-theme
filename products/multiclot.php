@@ -31,7 +31,7 @@ get_header();
 
 
 
-            <div class="outlined"><?php _e('Exclusive Representator of Greece', 'axis-theme'); ?></div>
+            <div class="outlined"><?php _e('CE-IVDR Compliant', 'axis-theme'); ?></div>
 
             <div class="hero-title">MultiClot®</div>
 

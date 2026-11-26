@@ -681,8 +681,7 @@ html.whx-lock body {
   }
 
   .whx-media {
-    flex: 0 0 34%;
-    min-height: 120px;
+    min-height: 200px;
   }
 
   .whx-body {
@@ -818,7 +817,7 @@ html.whx-lock body {
 @media screen and (max-width: 900px) and (max-height: 680px) and (orientation: portrait) {
   .whx-media {
     flex-basis: 26%;
-    min-height: 96px;
+    min-height: 150px;
   }
 
   .whx-body {
@@ -853,7 +852,7 @@ html.whx-lock body {
 @media screen and (max-width: 900px) and (max-height: 600px) and (orientation: portrait) {
   .whx-media {
     flex-basis: 22%;
-    min-height: 84px;
+    min-height: 150px;
   }
 
   .whx-body {

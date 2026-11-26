@@ -80,7 +80,7 @@ get_header(); ?>
 
                     <div class="equip-links">
                         <a href="<?php echo esc_url(axis_url('medical-equipment/robotic-pharmacy/')); ?>" class="equip-link"><?php _e('Robotic Pharmacy', 'axis-theme'); ?></a>
-                        <!--<a href="<?php echo esc_url(axis_url('medical-equipment/chemomaker/')); ?>" class="equip-link"><?php _e('Oncology Drug Compounding', 'axis-theme'); ?></a>-->
+                        <a href="<?php echo esc_url(axis_url('medical-equipment/chemomaker/')); ?>" class="equip-link"><?php _e('Oncology Drug Compounding', 'axis-theme'); ?></a>
                     </div>
 
                 </div>
